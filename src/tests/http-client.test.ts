@@ -19,6 +19,7 @@ describe('httpClient', () => {
     mockConfig = {
       apiBaseUrl: 'https://api.example.com',
       apiKey: 'test-api-key',
+      googleApiKey: 'test-google-key',
       tokensPath: '/tmp/tokens.json',
       requestTimeoutMs: 5000,
       tokenRefreshBufferSec: 120,

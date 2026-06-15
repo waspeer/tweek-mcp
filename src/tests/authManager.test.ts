@@ -10,6 +10,7 @@ function makeConfig(overrides?: Partial<AppConfig>): AppConfig {
   return {
     apiBaseUrl: 'http://api',
     apiKey: 'key',
+    googleApiKey: 'test-google-key',
     tokensPath: '/dev/null',
     requestTimeoutMs: 1000,
     tokenRefreshBufferSec: 60,

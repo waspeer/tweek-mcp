@@ -62,6 +62,7 @@ describe('hTTP Integration Tests', () => {
     mockConfig = {
       apiBaseUrl: 'https://api.tweek.so',
       apiKey: 'test-api-key',
+      googleApiKey: 'test-google-key',
       tokensPath: '/tmp/tokens.json',
       requestTimeoutMs: 5000,
       tokenRefreshBufferSec: 120,

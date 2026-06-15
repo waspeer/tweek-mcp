@@ -7,6 +7,7 @@ function makeConfig(overrides?: Partial<AppConfig>): AppConfig {
   return {
     apiBaseUrl: 'http://identity.local',
     apiKey: 'key',
+    googleApiKey: 'test-google-key',
     tokensPath: '/dev/null',
     requestTimeoutMs: 5000,
     tokenRefreshBufferSec: 60,

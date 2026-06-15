@@ -7,6 +7,7 @@ import { loadConfigFromEnv } from '../config/index.js'
 function baseEnv(): NodeJS.ProcessEnv {
   return {
     TWEEK_API_KEY: 'test-key',
+    TWEEK_GOOGLE_API_KEY: 'test-google-key',
   } as unknown as NodeJS.ProcessEnv
 }
 
@@ -49,6 +50,21 @@ describe('loadConfigFromEnv', () => {
   it('throws when TWEEK_API_KEY is only whitespace', () => {
     const env = { TWEEK_API_KEY: '   \t\n  ' } as NodeJS.ProcessEnv
     expect(() => loadConfigFromEnv(env)).toThrow(/Missing TWEEK_API_KEY environment variable/)
+  })
+
+  it('throws when TWEEK_GOOGLE_API_KEY missing', () => {
+    const env = { TWEEK_API_KEY: 'test-key' } as NodeJS.ProcessEnv
+    expect(() => loadConfigFromEnv(env)).toThrow(/Missing TWEEK_GOOGLE_API_KEY environment variable/)
+  })
+
+  it('reads googleApiKey from env', () => {
+    const dir = tempDir()
+    const env = {
+      ...baseEnv(),
+      TWEEK_TOKENS_PATH: join(dir, 'tokens.json'),
+    }
+    const cfg = loadConfigFromEnv(env)
+    expect(cfg.googleApiKey).toBe('test-google-key')
   })
 
   it('parses numeric envs and trims encryption key', () => {
