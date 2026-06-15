@@ -19,7 +19,7 @@ export class IdentityClient {
   private readonly requestTimeoutMs: number
 
   constructor(config: AppConfig) {
-    this.googleApiKey = 'AIzaSyC7_JO56peYl_eD9QODZlLwZpMclLUoC9s'
+    this.googleApiKey = config.googleApiKey
     this.requestTimeoutMs = config.requestTimeoutMs
   }
 

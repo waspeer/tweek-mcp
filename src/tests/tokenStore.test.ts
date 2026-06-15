@@ -13,6 +13,7 @@ function makeConfig(tokensPath: string, encryptionKey?: string): AppConfig {
   return {
     apiBaseUrl: 'http://example.com',
     apiKey: 'key',
+    googleApiKey: 'test-google-key',
     tokensPath,
     requestTimeoutMs: 1000,
     tokenRefreshBufferSec: 60,

@@ -96,6 +96,7 @@ Configure via environment variables:
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `TWEEK_API_KEY` | ✅ Yes | - | Your Tweek API key |
+| `TWEEK_GOOGLE_API_KEY` | ✅ Yes | - | Tweek's Firebase web API key, used to exchange your email/password for ID tokens. This is a public, project-identifying key (not a user secret) — read it from the Tweek web app's network requests to `identitytoolkit.googleapis.com`. |
 | `TWEEK_API_BASE` | No | `https://tweek.so/api/v1` | Tweek API base URL |
 | `TWEEK_TOKENS_PATH` | No | `~/.tweek-mcp/tokens.json` | Path to token storage file |
 | `TWEEK_REQUEST_TIMEOUT_MS` | No | `30000` | HTTP request timeout (milliseconds) |
@@ -106,6 +107,7 @@ Configure via environment variables:
 
 ```bash
 export TWEEK_API_KEY="ak_live_..."
+export TWEEK_GOOGLE_API_KEY="AIza..."
 export TWEEK_TOKENS_PATH="/secure/volume/tweek-tokens.json"
 export TWEEK_ENCRYPTION_KEY="your-32-byte-encryption-key-here"
 export TWEEK_REQUEST_TIMEOUT_MS="45000"
@@ -239,7 +241,8 @@ Add to your Claude Desktop configuration (`claude_desktop_config.json`):
       "command": "node",
       "args": ["/path/to/tweek-mcp/dist/index.js"],
       "env": {
-        "TWEEK_API_KEY": "your-api-key-here"
+        "TWEEK_API_KEY": "your-api-key-here",
+        "TWEEK_GOOGLE_API_KEY": "AIza..."
       }
     }
   }
@@ -340,6 +343,7 @@ For Docker or containerized environments:
    docker run -v /secure/volume:/tokens \
      -e TWEEK_TOKENS_PATH=/tokens/tweek.json \
      -e TWEEK_API_KEY=your-key \
+     -e TWEEK_GOOGLE_API_KEY=AIza... \
      tweek-mcp
    ```
 

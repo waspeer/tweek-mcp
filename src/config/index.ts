@@ -6,6 +6,7 @@ import process from 'node:process'
 export interface AppConfig {
   apiBaseUrl: string
   apiKey: string
+  googleApiKey: string
   tokensPath: string
   requestTimeoutMs: number
   tokenRefreshBufferSec: number
@@ -38,6 +39,15 @@ export function loadConfigFromEnv(
     throw new Error('Missing TWEEK_API_KEY environment variable')
   }
 
+  // Tweek's Firebase web API key, used to exchange email/password for ID tokens
+  // via Google Identity Toolkit. It is a public, project-identifying key (not a
+  // user secret), but it is sourced from the environment rather than hardcoded.
+  const googleApiKey = env.TWEEK_GOOGLE_API_KEY ?? ''
+
+  if (googleApiKey.trim().length === 0) {
+    throw new Error('Missing TWEEK_GOOGLE_API_KEY environment variable')
+  }
+
   const defaultTokensPath = '~/.config/tweek/tokens.json'
   const tokensPathRaw = env.TWEEK_TOKENS_PATH ?? defaultTokensPath
   const tokensPathExpanded = expandHomePath(tokensPathRaw)
@@ -59,6 +69,7 @@ export function loadConfigFromEnv(
   return {
     apiBaseUrl,
     apiKey,
+    googleApiKey,
     tokensPath: absoluteTokensPath,
     requestTimeoutMs,
     tokenRefreshBufferSec,
